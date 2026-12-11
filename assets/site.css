@@ -199,6 +199,13 @@ footer{border-top:1px solid var(--line);padding:34px 0}
 .cap-chips-styles li{border-color:var(--line-strong);color:var(--gold-2)}
 @media (max-width:760px){.caption-frames{grid-template-columns:1fr}}
 
+.style-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:0 0 34px}
+.style-grid figure{margin:0}
+.style-grid img{width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;display:block;border:1px solid var(--line);border-radius:10px;background:#0C0802}
+.style-grid figcaption{margin-top:7px;font-size:13px;color:var(--muted);text-align:center}
+
+@media (max-width:620px){.style-grid{grid-template-columns:1fr}}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *{animation:none!important;transition:none!important}
