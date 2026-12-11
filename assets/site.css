@@ -175,6 +175,26 @@ footer{border-top:1px solid var(--line);padding:34px 0}
 .footer-inner a{color:var(--muted);text-decoration:none}
 .footer-inner a:hover{color:var(--ink)}
 
+
+/* caption example — illustration, not an app screenshot */
+.cap-note{margin:0 0 16px;color:var(--muted);font-size:14px}
+.caption-frames{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 26px;padding:0;list-style:none}
+.cap-frame{margin:0}
+.cap-media{position:relative;aspect-ratio:16/9;border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  background:radial-gradient(120% 90% at 12% 8%, rgba(212,175,55,.16), transparent 60%),
+    radial-gradient(90% 80% at 88% 92%, rgba(126,94,32,.28), transparent 65%),
+    linear-gradient(135deg,#241b0b,#120d05 55%,#1c1508);display:flex;align-items:flex-end;justify-content:center;padding:14px}
+.cap-media.top{align-items:flex-start}
+.cap-text{font-weight:600;color:#fff;text-align:center;line-height:1.4;background:rgba(0,0,0,.45);
+  padding:3px 10px;border-radius:6px;text-shadow:0 2px 6px rgba(0,0,0,.85)}
+.cap-2w{font-size:16px}
+.cap-1w{font-size:34px;padding:0 8px}
+.cap-sent{font-size:13px;max-width:92%}
+.cap-frame figcaption{margin-top:8px;color:var(--muted);font-size:13px;text-align:center}
+.cap-chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.cap-chips li{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px}
+@media (max-width:760px){.caption-frames{grid-template-columns:1fr}}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *{animation:none!important;transition:none!important}
