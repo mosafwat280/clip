@@ -234,6 +234,19 @@
           <li>التحكم من أي مساعد ذكي: MCP أو تانل.</li>
           <li>إيميل دعم مباشر.</li>
         </ul>
+        <p class="purchase-terms">بالشراء، أنت موافق على <a href="terms/">شروط البيع</a> و<a href="refund/">سياسة الاسترجاع</a>.</p>
+        <!-- CHECKOUT — off until payment exists. Switch data-payment to "on" to show it. -->
+        <div class="checkout" data-payment="off" hidden>
+          <label class="checkout-consent">
+            <input type="checkbox" name="agree-terms">
+            <span>أوافق على شروط الاستخدام وسياسة الاسترجاع.</span>
+          </label>
+          <label class="checkout-consent">
+            <input type="checkbox" name="agree-delivery">
+            <span>أطلب التسليم الفوري للترخيص قبل انتهاء مدة الـ١٤ يوم، وأقرّ إن حقي في العدول بيتسقط بمجرد التسليم.</span>
+          </label>
+          <button class="btn btn-primary" type="button" id="buy" disabled aria-disabled="true">ادفع</button>
+        </div>
       </div>
     </div>
   </section>
@@ -341,6 +354,7 @@
   <div class="wrap footer-inner">
     <span>CLIP — قص وكابشن عربي على جهازك.</span>
     <span><a href="mailto:clip.support.eg@gmail.com">clip.support.eg@gmail.com</a></span>
+    <span><a href="terms/">الشروط</a> · <a href="refund/">الاسترجاع</a></span>
     <span><a href="../" hreflang="en" lang="en">English</a> · © 2026</span>
   </div>
 </footer>
@@ -370,6 +384,24 @@
     if (CONFIG.FORM_ENDPOINT) {
       var f = document.getElementById("interest-form");
       if (f) { f.setAttribute("action", CONFIG.FORM_ENDPOINT); }
+    }
+  })();
+  /* Checkout block: hidden until data-payment="on". The box starts unchecked
+     and the button stays disabled until it is ticked. */
+  (function () {
+    var box = document.querySelector('.checkout');
+    if (!box) return;
+    if (box.getAttribute('data-payment') === 'on') { box.hidden = false; }
+    var boxes = box.querySelectorAll('input[type=checkbox]');
+    var btn = box.querySelector('button');
+    if (boxes.length && btn) {
+      var sync = function () {
+        var ok = true, i;
+        for (i = 0; i < boxes.length; i++) { if (!boxes[i].checked) { ok = false; } }
+        btn.disabled = !ok;
+      };
+      sync();
+      for (var k = 0; k < boxes.length; k++) { boxes[k].addEventListener('change', sync); }
     }
   })();
 </script>
