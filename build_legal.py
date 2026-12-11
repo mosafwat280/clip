@@ -193,7 +193,7 @@ def shell(page, lang, body, depth, date):
 <meta name="description" content="{title} for CLIP, a Windows app that cuts long video into short clips with Arabic captions.">
 <meta name="robots" content="index,follow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F0B04'/%3E%3Crect x='11.5' y='11.5' width='9' height='9' transform='rotate(45 16 16)' fill='%23D4AF37'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="{p}assets/site.css">
+<link rel="stylesheet" href="{p}assets/site.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">{skip}</a>
@@ -238,6 +238,33 @@ def shell(page, lang, body, depth, date):
            footer_tag=c["footer_tag"], foot_links=foot_links)
 
 
+LANDING = [("index.html", "en"), ("en/index.html", "en"), ("ar/index.html", "ar")]
+
+
+def inject_summaries():
+    """Put the condensed summary (legal/summary.<lang>.md) inside the terms
+    window on each landing page, between the summary markers."""
+    for out, lang in LANDING:
+        dst = os.path.join(ROOT, out)
+        src = os.path.join(ROOT, "legal", "summary.%s.md" % lang)
+        if not (os.path.exists(dst) and os.path.exists(src)):
+            print("skip summary (missing file): %s" % out)
+            continue
+        with open(src, encoding="utf-8") as f:
+            body = to_html(f.read())
+        with open(dst, encoding="utf-8") as f:
+            doc = f.read()
+        new, n = re.subn(r"(<!-- summary:start -->).*?(<!-- summary:end -->)",
+                         lambda m: m.group(1) + "\n        " + body + "\n        " + m.group(2),
+                         doc, flags=re.S)
+        if not n:
+            print("no summary marker in %s" % out)
+            continue
+        with open(dst, "w", encoding="utf-8") as f:
+            f.write(new)
+        print("summary -> %s (%d bytes)" % (out, len(new.encode("utf-8"))))
+
+
 def main():
     date = os.environ.get("LEGAL_DATE", "")
     for page, lang, out in PAGES:
@@ -254,6 +281,7 @@ def main():
         with open(dst, "w", encoding="utf-8") as f:
             f.write(doc)
         print("wrote %s (%d bytes)" % (out, len(doc.encode("utf-8"))))
+    inject_summaries()
 
 
 if __name__ == "__main__":
