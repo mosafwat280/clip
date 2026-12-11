@@ -88,8 +88,9 @@ def table_block(rows):
     out.append("</tr></thead><tbody>")
     for r in body:
         out.append("<tr>")
-        for c in r:
-            out.append("<td>%s</td>" % inline(c))
+        for idx, c in enumerate(r):
+            label = head[idx] if idx < len(head) else ""
+            out.append('<td data-label="%s">%s</td>' % (html.escape(label, quote=True), inline(c)))
         out.append("</tr>")
     out.append("</tbody></table></div>")
     return "".join(out)
