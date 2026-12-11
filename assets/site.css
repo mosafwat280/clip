@@ -194,6 +194,8 @@ footer{border-top:1px solid var(--line);padding:34px 0}
 .cap-frame figcaption{margin-top:8px;color:var(--muted);font-size:13px;text-align:center}
 .cap-chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
 .cap-chips li{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px}
+.cap-styles-label{margin:22px 0 10px;color:var(--ink);font-size:14px;font-weight:600}
+.cap-chips-styles li{border-color:var(--line-strong);color:var(--gold-2)}
 @media (max-width:760px){.caption-frames{grid-template-columns:1fr}}
 
 @media (prefers-reduced-motion:reduce){
