@@ -237,15 +237,7 @@
         <p class="purchase-terms">بالشراء، أنت موافق على <a href="terms/">شروط البيع</a> و<a href="refund/">سياسة الاسترجاع</a>.</p>
         <!-- CHECKOUT — off until payment exists. Switch data-payment to "on" to show it. -->
         <div class="checkout" data-payment="off" hidden>
-          <label class="checkout-consent">
-            <input type="checkbox" name="agree-terms">
-            <span>أوافق على شروط الاستخدام وسياسة الاسترجاع.</span>
-          </label>
-          <label class="checkout-consent">
-            <input type="checkbox" name="agree-delivery">
-            <span>أطلب التسليم الفوري للترخيص قبل انتهاء مدة الـ١٤ يوم، وأقرّ إن حقي في العدول بيتسقط بمجرد التسليم.</span>
-          </label>
-          <button class="btn btn-primary" type="button" id="buy" disabled aria-disabled="true">ادفع</button>
+          <button class="btn btn-primary" type="button" id="buy">اشتري الترخيص</button>
         </div>
       </div>
     </div>
@@ -359,6 +351,65 @@
   </div>
 </footer>
 
+<!-- TERMS BEFORE PAYMENT. Same size as the payment window. -->
+<div class="modal" id="terms-dialog" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="terms-title">
+    <div class="modal-head">
+      <h2 class="modal-title" id="terms-title">قبل الدفع: شروط الاستخدام وسياسة الاسترجاع</h2>
+      <button class="modal-x" type="button" data-close aria-label="إغلاق">&times;</button>
+    </div>
+    <div class="modal-scroll" id="terms-scroll" tabindex="0">
+      <!-- summary:start -->
+        <h2>الخلاصة في سطور</h2>
+        <ul>
+        <li><strong>ترخيص مرة واحدة، لجهاز واحد.</strong> المفتاح مرتبط بجهاز واحد. النسخة اللي بتشتريها بتفضل تفتح وتشتغل بعد ما التحديثات تخلص.</li>
+        <li><strong>١٢ شهر تحديثات</strong> من تاريخ الشراء، بتنزل من صفحة الإصدارات على GitHub.</li>
+        <li><strong>لو غيّرت الجهاز:</strong> كلّم الدعم لنقل الترخيص. بننقله لما الطلب يكون معقول، ولينا الحق نرفض التكرار غير الطبيعي.</li>
+        <li><strong>١٨ سنة على الأقل.</strong> لو بتشتري باسم شركة أو لغرض تجاري، فانت مش «مستهلك» وحق العدول مش بينطبق عليك.</li>
+        <li><strong>فيديوهاتك بتفضل على جهازك.</strong> إحنا مش بنستقبلها ولا بنحتفظ بيها ولا بنراجعها، وانت المسؤول عن إنك تملك حق استخدام المحتوى اللي بتعالجه.</li>
+        <li><strong>ممنوع:</strong> إعادة بيع المفتاح أو تأجيره أو نشره، أو استخدامه على أكتر من جهاز، أو فك التشفير أو الهندسة العكسية، أو إزالة علامات الملكية.</li>
+        <li><strong>الدفع</strong> عبر Paymob. إحنا مش بنشوف بيانات كارتك ولا بنحتفظ بيها. المفتاح بيظهر على صفحة الشراء بعد الدفع وبيوصلك على نفس الإيميل اللي دفعت بيه. لو مجاش في ساعة، كلّم الدعم؛ ولو مش قادرين نسلمك الترخيص، الفلوس بترجع كاملة.</li>
+        <li><strong>الاسترجاع مش تلقائي.</strong> البرنامج بيتسلّم ويتفعّل فورًا، وتغيير الرأي مش سبب للاسترجاع.</li>
+        <li><strong>بنرجع الفلوس في أربع حالات:</strong> عيب تقني مش قادرين نحله خلال ١٤ يوم من تقريرك؛ مفتاح مش بيتفعّل خلال ١٤ يوم؛ دفع مكرر على نفس الترخيص في ٢٤ ساعة؛ ترخيص مش اتسلّم خلال ٧ أيام من الدفع.</li>
+        <li><strong>حق العدول ١٤ يوم (الاتحاد الأوروبي وبريطانيا)</strong> بيتسقط بس لما تطلب التسليم الفوري، وتقرّ إنك بتفقد الحق، وتبعتلك رسالة تأكيد على وسيط دايم. المربعين اللي تحت هما الطلب والإقرار.</li>
+        <li><strong>الدعم:</strong> clip.support.eg@gmail.com، وبنرد في ٣ أيام عمل.</li>
+        <li><strong>مفيش وعد بنتيجة.</strong> مش بنضمن إن المقاطع اللي بيختارها هي الأحسن، ولا دقة التفريغ الصوتي، ولا أي مشاهدات أو أرباح، ومسؤوليتنا الكلية محدودة بالمبلغ اللي دفعته. وحقوقك القانونية مش متأثرة.</li>
+        <li><strong>القانون:</strong> مصر. والمستهلك في الاتحاد الأوروبي أو بريطانيا بيحتفظ بحقوقه الإلزامية ومحاكم بلده.</li>
+        </ul>
+        <!-- summary:end -->
+      <p class="modal-more"><a href="terms/">الشروط كاملة</a> &middot; <a href="refund/">سياسة الاسترجاع كاملة</a></p>
+    </div>
+    <div class="modal-foot">
+      <button class="skip-read" type="button" id="skip-reading">تخطي القراءة</button>
+      <label class="checkout-consent">
+        <input type="checkbox" name="agree-terms">
+        <span>أوافق على شروط الاستخدام وسياسة الاسترجاع.</span>
+      </label>
+      <label class="checkout-consent">
+        <input type="checkbox" name="agree-delivery">
+        <span>أطلب التسليم الفوري للترخيص قبل انتهاء مدة الـ١٤ يوم، وأقرّ إن حقي في العدول بيتسقط بمجرد التسليم.</span>
+      </label>
+      <button class="btn btn-primary" type="button" id="agree-pay" disabled aria-disabled="true">أوافق وأكمل للدفع</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAYMENT WINDOW. Opens only while .checkout carries data-payment="on". -->
+<div class="modal" id="pay-dialog" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="pay-title">
+    <div class="modal-head">
+      <h2 class="modal-title" id="pay-title">الدفع</h2>
+      <button class="modal-x" type="button" data-close aria-label="إغلاق">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="pay-line"><span>ترخيص CLIP، جهاز واحد</span><span>$20</span></div>
+      <div class="pay-line"><span>دفعة واحدة</span><span>مش اشتراك</span></div>
+      <button class="btn btn-primary" type="button" id="pay-submit" disabled aria-disabled="true">ادفع</button>
+      <p class="modal-note">الدفع لسه مش متاح. النافذة دي جاهزة لصفحة الدفع.</p>
+    </div>
+  </div>
+</div>
+
 <script>
   /* ---- CONFIG: the only place to change links ---------------------------
      TRIAL_URL    download link for the trial build (from Safwat). Empty = the
@@ -386,23 +437,77 @@
       if (f) { f.setAttribute("action", CONFIG.FORM_ENDPOINT); }
     }
   })();
-  /* Checkout block: hidden until data-payment="on". The box starts unchecked
-     and the button stays disabled until it is ticked. */
+  /* Checkout flow: buy -> terms window -> payment window.
+     The whole flow lives inside .checkout, which stays hidden and inert until
+     data-payment="on". The consent boxes and the agree button sit in the terms
+     window; the agree button stays disabled until both boxes are ticked. */
   (function () {
     var box = document.querySelector('.checkout');
-    if (!box) return;
-    if (box.getAttribute('data-payment') === 'on') { box.hidden = false; }
-    var boxes = box.querySelectorAll('input[type=checkbox]');
-    var btn = box.querySelector('button');
-    if (boxes.length && btn) {
-      var sync = function () {
-        var ok = true, i;
-        for (i = 0; i < boxes.length; i++) { if (!boxes[i].checked) { ok = false; } }
-        btn.disabled = !ok;
-      };
-      sync();
-      for (var k = 0; k < boxes.length; k++) { boxes[k].addEventListener('change', sync); }
+    var buy = document.getElementById('buy');
+    var terms = document.getElementById('terms-dialog');
+    var payWin = document.getElementById('pay-dialog');
+    if (!box || !buy || !terms) { return; }
+
+    var pane = document.getElementById('terms-scroll');
+    var boxes = terms.querySelectorAll('input[type=checkbox]');
+    var agree = document.getElementById('agree-pay');
+    var skip = document.getElementById('skip-reading');
+    var lastFocus = null;
+    var paymentOn = box.getAttribute('data-payment') === 'on';
+
+    if (paymentOn) { box.hidden = false; }
+
+    function sync() {
+      var ok = true, i;
+      for (i = 0; i < boxes.length; i++) { if (!boxes[i].checked) { ok = false; } }
+      agree.disabled = !ok;
+      agree.setAttribute('aria-disabled', ok ? 'false' : 'true');
     }
+    for (var k = 0; k < boxes.length; k++) { boxes[k].addEventListener('change', sync); }
+    sync();
+
+    function open(win) {
+      lastFocus = document.activeElement;
+      win.hidden = false;
+      document.body.classList.add('modal-open');
+      var target = win.querySelector('.modal-scroll') || win.querySelector('.modal-x');
+      if (target) { target.focus(); }
+    }
+    function close(win) {
+      win.hidden = true;
+      if (!document.querySelector('.modal:not([hidden])')) {
+        document.body.classList.remove('modal-open');
+      }
+      if (lastFocus && lastFocus.focus) { lastFocus.focus(); }
+    }
+    function closeFromClick(e) {
+      var win = e.target.closest('.modal');
+      if (!win) { return; }
+      if (e.target === win || e.target.hasAttribute('data-close')) { close(win); }
+    }
+
+    buy.addEventListener('click', function () {
+      pane.scrollTop = 0;
+      open(terms);
+    });
+
+    skip.addEventListener('click', function () {
+      pane.scrollTop = pane.scrollHeight;
+      if (boxes.length) { boxes[0].focus(); }
+    });
+
+    agree.addEventListener('click', function () {
+      if (agree.disabled) { return; }
+      close(terms);
+      if (paymentOn && payWin) { open(payWin); }
+    });
+
+    document.addEventListener('click', closeFromClick);
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') { return; }
+      var openWin = document.querySelector('.modal:not([hidden])');
+      if (openWin) { close(openWin); }
+    });
   })();
 </script>
 </body>
