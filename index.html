@@ -237,15 +237,7 @@
         <p class="purchase-terms">By buying, you agree to the <a href="terms/">terms of sale</a> and the <a href="refund/">refund policy</a>.</p>
         <!-- CHECKOUT — off until payment exists. Switch data-payment to "on" to show it. -->
         <div class="checkout" data-payment="off" hidden>
-          <label class="checkout-consent">
-            <input type="checkbox" name="agree-terms">
-            <span>I agree to the Terms of Use and the Refund Policy.</span>
-          </label>
-          <label class="checkout-consent">
-            <input type="checkbox" name="agree-delivery">
-            <span>I ask for immediate delivery of my license before the 14-day period ends, and I acknowledge that my right of withdrawal ends once delivery begins.</span>
-          </label>
-          <button class="btn btn-primary" type="button" id="buy" disabled aria-disabled="true">Pay</button>
+          <button class="btn btn-primary" type="button" id="buy">Buy the license</button>
         </div>
       </div>
     </div>
@@ -359,6 +351,65 @@
   </div>
 </footer>
 
+<!-- TERMS BEFORE PAYMENT. Same size as the payment window. -->
+<div class="modal" id="terms-dialog" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="terms-title">
+    <div class="modal-head">
+      <h2 class="modal-title" id="terms-title">Before you pay: terms of use and refund policy</h2>
+      <button class="modal-x" type="button" data-close aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-scroll" id="terms-scroll" tabindex="0">
+      <!-- summary:start -->
+        <h2>The short version</h2>
+        <ul>
+        <li><strong>One-time license, one computer.</strong> The key is tied to one machine. The copy you buy keeps opening and working after your updates end.</li>
+        <li><strong>12 months of updates</strong> from the purchase date, downloaded from the releases page on GitHub.</li>
+        <li><strong>New computer:</strong> contact support to move the license. We move it where the request is reasonable, and we may refuse repeated resets.</li>
+        <li><strong>18 or older.</strong> If you buy in the name of a company or for business use, you are not a consumer and no right of withdrawal applies.</li>
+        <li><strong>Your videos stay on your machine.</strong> We do not receive them, store them or review them. You are responsible for having the right to the content you process.</li>
+        <li><strong>Not allowed:</strong> reselling, renting or posting the key, using it on more than one computer, reverse engineering, or removing ownership notices.</li>
+        <li><strong>Payment</strong> runs through Paymob. We never see or store your card details. The key appears on the purchase page after payment and is sent to the email you paid with. If it has not arrived within an hour, contact support; if we cannot deliver the license, you are refunded in full.</li>
+        <li><strong>Refunds are not automatic.</strong> The program is delivered and activated immediately, and a change of mind is not a ground for a refund.</li>
+        <li><strong>We refund in four cases:</strong> a technical defect we cannot fix within 14 days of your report; a key that will not activate within 14 days; a duplicate payment for the same license within 24 hours; a license not delivered within 7 days of payment.</li>
+        <li><strong>The 14-day right of withdrawal (EU and UK)</strong> ends only when you asked for immediate delivery, acknowledged that you lose that right, and we sent you the confirmation email. The two boxes below are that request and that acknowledgement.</li>
+        <li><strong>Support:</strong> clip.support.eg@gmail.com, reply within 3 business days.</li>
+        <li><strong>No promised outcome.</strong> We do not promise that the clips it picks are the best ones, the accuracy of transcription, or any views or income, and our total liability is limited to what you paid. Your statutory rights are not affected.</li>
+        <li><strong>Law:</strong> Egypt. Consumers in the EU and the UK keep their local mandatory rights and their local courts.</li>
+        </ul>
+        <!-- summary:end -->
+      <p class="modal-more"><a href="terms/">Full terms of use</a> &middot; <a href="refund/">Full refund policy</a></p>
+    </div>
+    <div class="modal-foot">
+      <button class="skip-read" type="button" id="skip-reading">Skip reading, go to the consent</button>
+      <label class="checkout-consent">
+        <input type="checkbox" name="agree-terms">
+        <span>I agree to the Terms of Use and the Refund Policy.</span>
+      </label>
+      <label class="checkout-consent">
+        <input type="checkbox" name="agree-delivery">
+        <span>I ask for immediate delivery of my license before the 14-day period ends, and I acknowledge that my right of withdrawal ends once delivery begins.</span>
+      </label>
+      <button class="btn btn-primary" type="button" id="agree-pay" disabled aria-disabled="true">I agree and continue to payment</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAYMENT WINDOW. Opens only while .checkout carries data-payment="on". -->
+<div class="modal" id="pay-dialog" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="pay-title">
+    <div class="modal-head">
+      <h2 class="modal-title" id="pay-title">Payment</h2>
+      <button class="modal-x" type="button" data-close aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="pay-line"><span>CLIP license, one device</span><span>$20</span></div>
+      <div class="pay-line"><span>One-time payment</span><span>No subscription</span></div>
+      <button class="btn btn-primary" type="button" id="pay-submit" disabled aria-disabled="true">Pay</button>
+      <p class="modal-note">Payment is not open yet. This window is where the payment page goes.</p>
+    </div>
+  </div>
+</div>
+
 <script>
   /* ---- CONFIG: the only place to change links ---------------------------
      TRIAL_URL    download link for the trial build (from Safwat). Empty = the
@@ -386,23 +437,77 @@
       if (f) { f.setAttribute("action", CONFIG.FORM_ENDPOINT); }
     }
   })();
-  /* Checkout block: hidden until data-payment="on". The box starts unchecked
-     and the button stays disabled until it is ticked. */
+  /* Checkout flow: buy -> terms window -> payment window.
+     The whole flow lives inside .checkout, which stays hidden and inert until
+     data-payment="on". The consent boxes and the agree button sit in the terms
+     window; the agree button stays disabled until both boxes are ticked. */
   (function () {
     var box = document.querySelector('.checkout');
-    if (!box) return;
-    if (box.getAttribute('data-payment') === 'on') { box.hidden = false; }
-    var boxes = box.querySelectorAll('input[type=checkbox]');
-    var btn = box.querySelector('button');
-    if (boxes.length && btn) {
-      var sync = function () {
-        var ok = true, i;
-        for (i = 0; i < boxes.length; i++) { if (!boxes[i].checked) { ok = false; } }
-        btn.disabled = !ok;
-      };
-      sync();
-      for (var k = 0; k < boxes.length; k++) { boxes[k].addEventListener('change', sync); }
+    var buy = document.getElementById('buy');
+    var terms = document.getElementById('terms-dialog');
+    var payWin = document.getElementById('pay-dialog');
+    if (!box || !buy || !terms) { return; }
+
+    var pane = document.getElementById('terms-scroll');
+    var boxes = terms.querySelectorAll('input[type=checkbox]');
+    var agree = document.getElementById('agree-pay');
+    var skip = document.getElementById('skip-reading');
+    var lastFocus = null;
+    var paymentOn = box.getAttribute('data-payment') === 'on';
+
+    if (paymentOn) { box.hidden = false; }
+
+    function sync() {
+      var ok = true, i;
+      for (i = 0; i < boxes.length; i++) { if (!boxes[i].checked) { ok = false; } }
+      agree.disabled = !ok;
+      agree.setAttribute('aria-disabled', ok ? 'false' : 'true');
     }
+    for (var k = 0; k < boxes.length; k++) { boxes[k].addEventListener('change', sync); }
+    sync();
+
+    function open(win) {
+      lastFocus = document.activeElement;
+      win.hidden = false;
+      document.body.classList.add('modal-open');
+      var target = win.querySelector('.modal-scroll') || win.querySelector('.modal-x');
+      if (target) { target.focus(); }
+    }
+    function close(win) {
+      win.hidden = true;
+      if (!document.querySelector('.modal:not([hidden])')) {
+        document.body.classList.remove('modal-open');
+      }
+      if (lastFocus && lastFocus.focus) { lastFocus.focus(); }
+    }
+    function closeFromClick(e) {
+      var win = e.target.closest('.modal');
+      if (!win) { return; }
+      if (e.target === win || e.target.hasAttribute('data-close')) { close(win); }
+    }
+
+    buy.addEventListener('click', function () {
+      pane.scrollTop = 0;
+      open(terms);
+    });
+
+    skip.addEventListener('click', function () {
+      pane.scrollTop = pane.scrollHeight;
+      if (boxes.length) { boxes[0].focus(); }
+    });
+
+    agree.addEventListener('click', function () {
+      if (agree.disabled) { return; }
+      close(terms);
+      if (paymentOn && payWin) { open(payWin); }
+    });
+
+    document.addEventListener('click', closeFromClick);
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') { return; }
+      var openWin = document.querySelector('.modal:not([hidden])');
+      if (openWin) { close(openWin); }
+    });
   })();
 </script>
 </body>
