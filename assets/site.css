@@ -129,6 +129,11 @@ h3{font-size:17px;margin:0 0 8px;font-weight:600}
   background:radial-gradient(circle at 50% 0, rgba(212,175,55,.12), transparent 70%),var(--surface)}
 .price-value{margin:4px 0 2px;font-size:clamp(26px,3.8vw,36px);font-weight:600;color:var(--gold-2)}
 .price-note{margin:0 0 24px;color:var(--muted);font-size:14px}
+.price-tiers{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 20px}
+.price-tier{display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px 10px 16px;
+  border:1px solid rgba(255,255,255,.09);border-radius:12px;background:rgba(255,255,255,.025)}
+.price-region{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:560px){.price-tiers{grid-template-columns:1fr}}
 .price-list{list-style:none;margin:0;padding:0;display:grid;gap:11px;text-align:start;font-size:15px}
 .price-list li{position:relative;padding-inline-start:26px}
 .price-list li::before{content:"✓";position:absolute;inset-inline-start:0;top:0;color:var(--gold);font-size:14px}
