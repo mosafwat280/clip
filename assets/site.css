@@ -48,7 +48,10 @@ a{color:var(--gold-2)}
 .skip:focus{inset-inline-start:8px;top:8px;background:var(--gold);color:#120C02;padding:8px 14px;border-radius:8px;z-index:50}
 
 /* header */
-.site-header{position:sticky;top:0;z-index:20;background:rgba(15,11,4,.86);border-bottom:1px solid var(--line)}
+.site-header{position:sticky;top:0;z-index:20;background:#0F0B04;border-bottom:1px solid var(--line);
+  box-shadow:0 12px 26px rgba(0,0,0,.6)}
+html{scroll-padding-top:92px}
+h1,h2,h3,h4,.prose h2,.prose h3,.prose h4,.legal h2,.legal h3{scroll-margin-top:92px}
 .header-inner{display:flex;align-items:center;gap:18px;min-height:64px}
 .brand{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:19px;letter-spacing:.16em;text-decoration:none;color:var(--ink)}
 .brand .mark{width:11px;height:11px;background:var(--gold);transform:rotate(45deg);border-radius:2px;flex:none}
