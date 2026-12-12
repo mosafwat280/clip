@@ -120,7 +120,21 @@ If you are a consumer in the European Union or the United Kingdom, the mandatory
 - You may not transfer your rights or obligations under the license without our written agreement.
 - The Arabic version governs if it conflicts with any translation.
 
-## 15. Seller details
+## 15. Data the program sends
+
+The program talks to the license server to keep a license working. What it sends:
+
+- Your machine number, so a license can be tied to one device.
+- The license key, to check that it has not been revoked.
+- The program version, so update notices reach the right build.
+- The number of analyses the program has reported, for the trial count.
+- If you create a client profile inside the program: the name, company, email, phone, notes, logo and settings you enter for that client.
+
+The video you open, the clips it cuts, the transcript, the captions and any burned-in text are processed on your machine and are not sent to the server.
+
+Using the program means you agree to this data being sent for these purposes.
+
+## 16. Seller details
 
 | Item | Detail |
 | --- | --- |
