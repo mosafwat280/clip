@@ -19,7 +19,7 @@ The 14-day right of withdrawal in the European Union and the United Kingdom, and
 
 ## 3. How to ask
 
-Write from the email you bought with to clip.support.eg@gmail.com, with your transaction number and a short description. We reply within 3 business days.
+Write from the email you bought with to clip.support.eg@gmail.com, or message us on WhatsApp at +20 108 098 5147, with your transaction number and a short description. We reply within 3 business days.
 
 ## 4. How the money comes back
 
