@@ -420,7 +420,7 @@
   })();
   /* Optional email capture at the download step. Empty = normal download. */
   (function () {
-    var LEAD_ENDPOINT = "https://clip-license.vercel.app/api/lead";
+    var LEAD_ENDPOINT = "https://clip-license.vercel.app/events";
     var f = document.getElementById("lead-email");
     var b = document.getElementById("trial-dl");
     if (!b) return;
@@ -432,7 +432,7 @@
         fetch(LEAD_ENDPOINT, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email: v, src: "landing" }),
+          body: JSON.stringify({ type: "lead", email: v, src: "landing" }),
           mode: "cors",
           keepalive: true
         });
