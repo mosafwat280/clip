@@ -19,6 +19,9 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 SUPPORT = "clip.support.eg@gmail.com"
 SELLER_EN = "Sphinx Media, based in Egypt"
 SELLER_AR = "Sphinx Media، مقرها في مصر"
+PHONE = "+20 108 098 5147"
+WHATSAPP = "https://wa.me/201080985147"
+WA_LABEL = {"en": "WhatsApp", "ar": "واتساب"}
 
 COPY = {
     "en": {
@@ -210,7 +213,7 @@ def shell(page, lang, body, depth, date):
   <section class="section legal">
     <div class="wrap">
       <p class="kicker">{title}</p>
-      <p class="sub">{seller}<br>{support_label}<a href="mailto:{support}">{support}</a>{date_line}</p>
+      <p class="sub">{seller}<br>{support_label}<a href="mailto:{support}">{support}</a> · <a href="{wa}" target="_blank" rel="noopener"><span dir="ltr">{wa_label} {phone}</span></a>{date_line}</p>
       <article class="prose">
         {body}
       </article>
@@ -222,7 +225,7 @@ def shell(page, lang, body, depth, date):
 <footer>
   <div class="wrap footer-inner">
     <span>{footer_tag}</span>
-    <span><a href="mailto:{support}">{support}</a></span>
+    <span><a href="mailto:{support}">{support}</a> · <a href="{wa}" target="_blank" rel="noopener"><span dir="ltr">{wa_label} {phone}</span></a></span>
     <span>{foot_links} · <a href="{lang_href}" hreflang="{other_lang}" lang="{other_lang}">{lang_label}</a> · © 2026</span>
   </div>
 </footer>
@@ -232,6 +235,7 @@ def shell(page, lang, body, depth, date):
            skip=c["skip"], sections=c["sections"], lang_href=lang_href,
            other_lang=other_lang, lang_label=c["lang_label"],
            seller=c["seller"], support_label=c["support_label"], support=SUPPORT,
+           wa=WHATSAPP, phone=PHONE, wa_label=WA_LABEL[lang],
            date_line=('<br><span class="muted-small">%s</span>' % date) if date else "",
            body=body, other_page=other_page,
            other_title=c["other"][other_page], back=c["back"],
