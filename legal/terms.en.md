@@ -139,7 +139,7 @@ Using the program means you agree to this data being sent for these purposes.
 | Item | Detail |
 | --- | --- |
 | Trade name | Sphinx Media |
-| Address | Benha, Qalyubia Governorate, Egypt |
+| Address | Toukh, Qalyubia Governorate, Egypt |
 | Activity | Web and app development |
 | Email | clip.support.eg@gmail.com |
 | Phone | +20 108 098 5147 |
