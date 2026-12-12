@@ -1,0 +1,16 @@
+{
+  "redirects": [
+    { "source": "/", "destination": "https://clip-license.vercel.app/", "permanent": true },
+    { "source": "/index.html", "destination": "https://clip-license.vercel.app/", "permanent": true },
+    { "source": "/ar", "destination": "https://clip-license.vercel.app/ar", "permanent": true },
+    { "source": "/ar/:path*", "destination": "https://clip-license.vercel.app/ar/:path*", "permanent": true },
+    { "source": "/en", "destination": "https://clip-license.vercel.app/en", "permanent": true },
+    { "source": "/en/:path*", "destination": "https://clip-license.vercel.app/en/:path*", "permanent": true },
+    { "source": "/terms", "destination": "https://clip-license.vercel.app/terms", "permanent": true },
+    { "source": "/terms/:path*", "destination": "https://clip-license.vercel.app/terms/:path*", "permanent": true },
+    { "source": "/refund", "destination": "https://clip-license.vercel.app/refund", "permanent": true },
+    { "source": "/refund/:path*", "destination": "https://clip-license.vercel.app/refund/:path*", "permanent": true },
+    { "source": "/assets/:path*", "destination": "https://clip-license.vercel.app/assets/:path*", "permanent": true },
+    { "source": "/legal/:path*", "destination": "https://clip-license.vercel.app/legal/:path*", "permanent": true }
+  ]
+}
