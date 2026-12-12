@@ -260,9 +260,11 @@
           <p>الترخيص لجهاز واحد، ومربوط برقم الجهاز.</p>
           <p>بعد سنة التحديثات، الأداة بتفضل شغالة.</p>
           <p style="margin-top:18px">
-            <!-- TRIAL LINK: same CONFIG.TRIAL_URL as the button at the top. -->
-            <a class="btn btn-primary" href="https://github.com/mosafwat280/clip-downloads/releases/download/v9.7/CLIP-setup-9.7.zip">نزّل النسخة التجريبية</a>
+            <label for="lead-email" style="display:block;font-size:13px;opacity:.8;margin:0 0 6px">إيميلك (اختياري) — ملاحظات التثبيت وتنبيهات التحديثات.</label>
+            <input id="lead-email" type="email" inputmode="email" autocomplete="email" placeholder="إيميلك" style="width:100%;box-sizing:border-box;padding:11px 13px;border-radius:10px;border:1px solid rgba(212,175,55,.45);background:rgba(255,255,255,.04);color:inherit;font:inherit;margin:0 0 12px">
+            <a class="btn btn-primary" id="trial-dl" href="https://github.com/mosafwat280/clip-downloads/releases/download/v9.7/CLIP-setup-9.7.zip">نزّل النسخة التجريبية</a>
           </p>
+          <p class="form-note" style="margin:10px 0 0">بنستخدمه لملاحظات التثبيت وتنبيهات التحديثات بس. مفيش حاجة تانية ومفيش مشاركة. <a href="https://github.com/mosafwat280/clip-downloads/releases/download/v9.7/CLIP-setup-9.7.zip" id="trial-skip">نزّل من غير إيميل</a>.</p>
           <p class="pending-note" style="margin:12px 0 0">ويندوز ١٠/١١ · ٦٤ بت · ١٨٩٫٣ ميجا</p>
         </div>
       </div>
@@ -319,28 +321,7 @@
     </div>
   </section>
 
-  <!-- 8. حقل الإيميل -->
-  <section class="section" id="interest">
-    <div class="wrap">
-      <div class="signup">
-        <h2>عايز تعرف لما ينزل؟</h2>
-        <p class="lead">سيب إيميلك، ونبعتلك أول ما النسخة تبقى جاهزة. بنستخدمه للإطلاق بس.</p>
-        <!-- EMAIL FORM — posts to CONFIG.FORM_ENDPOINT when it is set (Formspree, Buttondown,
-             a Vercel/Netlify function, anything that takes a form POST). Until then it opens
-             the support inbox so the field is never a dead end. -->
-        <form id="interest-form" action="mailto:clip.support.eg@gmail.com" method="post" enctype="text/plain">
-          <div class="form-row">
-            <label class="sr-only" for="email" style="position:absolute;inset-inline-start:-9999px">إيميلك</label>
-            <input id="email" name="email" type="email" required placeholder="إيميلك" autocomplete="email">
-            <button class="btn btn-primary" type="submit">بلّغني</button>
-          </div>
-        </form>
-        <p class="form-note">مفيش رسايل تانية، ومفيش مشاركة للإيميل مع حد.</p>
-      </div>
-    </div>
-  </section>
-
-</main>
+  </main>
 
 <footer>
   <div class="wrap footer-inner">
@@ -436,6 +417,27 @@
       var f = document.getElementById("interest-form");
       if (f) { f.setAttribute("action", CONFIG.FORM_ENDPOINT); }
     }
+  })();
+  /* Optional email capture at the download step. Empty = normal download. */
+  (function () {
+    var LEAD_ENDPOINT = "https://clip-license.vercel.app/api/lead";
+    var f = document.getElementById("lead-email");
+    var b = document.getElementById("trial-dl");
+    if (!b) return;
+    b.addEventListener("click", function () {
+      if (!f) return;
+      var v = (f.value || "").trim();
+      if (!v || v.indexOf("@") < 1) return;
+      try {
+        fetch(LEAD_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: v, src: "landing" }),
+          mode: "cors",
+          keepalive: true
+        });
+      } catch (e) {}
+    });
   })();
   /* Checkout flow: buy -> terms window -> payment window.
      The whole flow lives inside .checkout, which stays hidden and inert until
