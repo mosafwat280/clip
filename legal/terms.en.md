@@ -8,7 +8,7 @@ CLIP is a Windows program that runs on your own computer. You give it a video li
 
 All of that work happens on your device. We do not receive your video on any server, do not store it and do not review it. What passes between us is the license and the updates: the program checks your license key when it activates, and updates download from the releases page on GitHub.
 
-The seller is an individual trader based in Egypt, selling to customers in Egypt, the Gulf, Europe and the United States. Seller details are in Section 15.
+The seller is an individual trader based in Egypt, selling to customers in Egypt, the Gulf, Europe and the United States. Seller details are in Section 16.
 
 ## 2. Accepting these terms
 
@@ -143,10 +143,6 @@ Using the program means you agree to this data being sent for these purposes.
 | Address | Benha, Qalyubia Governorate, Egypt |
 | Activity | Web and app development |
 | Email | clip.support.eg@gmail.com |
-| Telephone | [Telephone] |
-| Commercial register and tax card | [Commercial register and tax card] |
-
-These details are required before contracting in Egypt (Article 37 of the Consumer Protection Law) and in the European Union (Article 6 of the Consumer Rights Directive), and must also appear on the payment page, not only here.
 
 ---
 
