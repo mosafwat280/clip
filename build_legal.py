@@ -17,8 +17,8 @@ import re
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SUPPORT = "clip.support.eg@gmail.com"
-SELLER_EN = "Mohamed Safwat, an individual seller based in Egypt"
-SELLER_AR = "محمد صفوت، بائع فرد مقيم في مصر"
+SELLER_EN = "Sphinx Media, based in Egypt"
+SELLER_AR = "Sphinx Media، مقرها في مصر"
 
 COPY = {
     "en": {
