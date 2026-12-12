@@ -8,7 +8,7 @@ CLIP is a Windows program that runs on your own computer. You give it a video li
 
 All of that work happens on your device. We do not receive your video on any server, do not store it and do not review it. What passes between us is the license and the updates: the program checks your license key when it activates, and updates download from the releases page on GitHub.
 
-The seller is an individual trader based in Egypt, selling to customers in Egypt, the Gulf, Europe and the United States. Seller details are in Section 16.
+Sphinx Media is based in Egypt and sells to customers in Egypt, the Gulf, Europe and the United States. Seller details are in Section 16.
 
 ## 2. Accepting these terms
 
@@ -138,8 +138,7 @@ Using the program means you agree to this data being sent for these purposes.
 
 | Item | Detail |
 | --- | --- |
-| Seller | Mohamed Safwat |
-| Trade name | Sphinx |
+| Trade name | Sphinx Media |
 | Address | Benha, Qalyubia Governorate, Egypt |
 | Activity | Web and app development |
 | Email | clip.support.eg@gmail.com |
