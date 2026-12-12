@@ -139,8 +139,9 @@ Using the program means you agree to this data being sent for these purposes.
 | Item | Detail |
 | --- | --- |
 | Seller | Mohamed Safwat |
-| Trade name | [Trade name] |
-| Address | [Address] |
+| Trade name | Sphinx |
+| Address | Benha, Qalyubia Governorate, Egypt |
+| Activity | Web and app development |
 | Email | clip.support.eg@gmail.com |
 | Telephone | [Telephone] |
 | Commercial register and tax card | [Commercial register and tax card] |
